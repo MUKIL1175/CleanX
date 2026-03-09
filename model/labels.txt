@@ -1,0 +1,4 @@
+0 Nonbiodegradable
+1 Biodegradable
+2 Ewaste
+3 none

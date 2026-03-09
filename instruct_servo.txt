@@ -1,0 +1,10 @@
+(pusher)servo 1 -> 55deg
+(classifier)servo 2 
+	|(non-bio)_ 140deg
+	|(bio)_____ 100deg
+	|(ewaste)__ 60deg
+
+
+gpio12 -> pusher(servo1)|
+gpio13 -> class(servo2)	|
+

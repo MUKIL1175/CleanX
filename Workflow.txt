@@ -1,0 +1,50 @@
+AI SMART BIN: HYBRID WORKFLOW
+I. PREREQUISITES
+
+Network: Laptop and Pi must be on the same Wi-Fi network.
+
+Servo Control: Ensure pigpiod is running on the Pi (sudo pigpiod).
+
+Model: Place model.tflite and labels.txt in the same folder as laptop_brain.py on your laptop.
+
+II. STEP-BY-STEP EXECUTION
+
+Step 1: Start the Pi "Body" (Servo Server)
+
+On the Raspberry Pi, navigate to your project folder and activate your environment.
+
+Run the command: python pi_server.py.
+
+Keep this terminal open; it will show when commands are received.
+
+Step 2: Note the Pi's IP Address
+
+Find the Pi's IP (use hostname -I on the Pi terminal).
+
+Ensure this IP matches the PI_IP variable inside your laptop's laptop_brain.py.
+
+Step 3: Start the Laptop "Brain" (AI Inference)
+
+On your Laptop, open a terminal in the project folder.
+
+Run the command: python laptop_brain.py.
+
+A window will open showing your webcam feed.
+
+III. SYSTEM OPERATION
+
+Detection: Laptop webcam sees the waste and classifies it using the TFLite model.
+
+Communication: Laptop sends an HTTP request (e.g., http://[PI_IP]:5000/sort/bio) to the Pi.
+
+Physical Action: The Pi receives the request and immediately triggers the classifier and pusher servos.
+
+Cooldown: The laptop waits 3 seconds before looking for the next item to prevent double-sorting.
+
+IV. TROUBLESHOOTING
+
+Servos not moving: Check if pigpiod is active and the GPIO pins (12 and 13) are connected correctly.
+
+Connection Refused: Verify the IP address in laptop_brain.py and ensure the laptop can "ping" the Pi.
+
+False Detections: Increase the CONFIDENCE_THRESHOLD in laptop_brain.py to 0.90.
